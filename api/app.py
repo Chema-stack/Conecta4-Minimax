@@ -1,25 +1,37 @@
-import sys
-from pathlib import Path
-
-# Añade el directorio raíz (un nivel arriba de api/) a sys.path
-sys.path.append(str(Path(__file__).resolve().parent.parent))
-
-from fastapi import FastAPI, HTTPException
-from pydantic import BaseModel
-from core.Minimax import Minimax
-from core.tic_tac_toe import tic_tac_toe
-from SolicitudJugada import SolicitudJugada
+from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
+from core.Minimax import Minimax
+from core.tic_tac_toe import tic_tac_toe
+from api.SolicitudJugada import SolicitudJugada
+from pathlib import Path
+from fastapi.staticfiles import StaticFiles
 
 app = FastAPI(title="Conecta 4 AI API")
 ia = Minimax()
 
 
+# corrobora que la API funciona
+@app.get("/api/prueba")
+def prueba():
+    return {"mensaje": "API funcionando"}
+
+
+# ruta absoluta hacia frontend
+BASE_DIR = Path(__file__).resolve().parent.parent
+FRONTEND_DIR = BASE_DIR / "frontend" #localiza donde esta el frontend
+
+
+
+
+
 # PERMITIR PETICIONES DESDE EL FRONTEND
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["*"],  # Permite peticiones desde cualquier origen
+    allow_origins=["*"],  # Permite peticiones desde cualquier origen 
+    # allow_origins=[
+    # "https://conecta4.com" Esto mas adelante para el despliegue
+    # ]
     allow_credentials=True,
     allow_methods=["*"],  # Permite POST, GET, OPTIONS, etc.
     allow_headers=["*"],
@@ -62,4 +74,16 @@ def jugar_IA(solicitud: SolicitudJugada):
     
     #si no hay empate y nadie gana la partida sigue
     return{"tablero": mecanicas.tablero, "estado": "EN_PROCESO", "columna_ia": columna}
+
+
+
+#conseguimos los archivos del frontend
+app.mount(
+    "/",
+    StaticFiles(
+        directory=str(FRONTEND_DIR),
+        html=True
+    ),
+    name="frontend"
+)
     

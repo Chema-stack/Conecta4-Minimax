@@ -60,7 +60,7 @@ async function realizarJugadaHumano(col) {
     textoEstado.style.color = "yellow";
 
     try {
-        const respuesta = await fetch("http://127.0.0.1:8000/api/movimiento-ia", {
+        const respuesta = await fetch("/api/movimiento-ia", {
             method: "POST",
             headers: { "Content-Type": "application/json" },
             body: JSON.stringify({ tablero: tablero })
