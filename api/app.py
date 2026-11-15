@@ -87,10 +87,7 @@ FRONTEND_DIR = BASE_DIR / "frontend" #localiza donde esta el frontend
 #conseguimos los archivos del frontend
 app.mount(
     "/",
-    StaticFiles(
-        directory=str(FRONTEND_DIR),
-        html=True
-    ),
+    StaticFiles(directory=str(FRONTEND_DIR)),
     name="frontend"
 )
     
