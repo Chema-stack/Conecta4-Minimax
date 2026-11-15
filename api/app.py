@@ -25,17 +25,17 @@ FRONTEND_DIR = BASE_DIR / "frontend" #localiza donde esta el frontend
 
 
 
-# PERMITIR PETICIONES DESDE EL FRONTEND
-app.add_middleware(
-    CORSMiddleware,
-    allow_origins=["*"],  # Permite peticiones desde cualquier origen 
-    # allow_origins=[
-    # "https://conecta4.com" Esto mas adelante para el despliegue
-    # ]
-    allow_credentials=True,
-    allow_methods=["*"],  # Permite POST, GET, OPTIONS, etc.
-    allow_headers=["*"],
-)
+# # PERMITIR PETICIONES DESDE EL FRONTEND
+# app.add_middleware(
+#     CORSMiddleware,
+#     allow_origins=["*"],  # Permite peticiones desde cualquier origen 
+#     # allow_origins=[
+#     # "https://conecta4.com" Esto mas adelante para el despliegue
+#     # ]
+#     allow_credentials=True,
+#     allow_methods=["*"],  # Permite POST, GET, OPTIONS, etc.
+#     allow_headers=["*"],
+# )
 
 
 @app.post("/api/movimiento-ia")
