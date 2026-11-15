@@ -6,6 +6,7 @@ from core.tic_tac_toe import tic_tac_toe
 from api.SolicitudJugada import SolicitudJugada
 from pathlib import Path
 from fastapi.staticfiles import StaticFiles
+from fastapi.responses import FileResponse
 
 app = FastAPI(title="Conecta 4 AI API")
 ia = Minimax()
@@ -17,9 +18,7 @@ def prueba():
     return {"mensaje": "API funcionando"}
 
 
-# ruta absoluta hacia frontend
-BASE_DIR = Path(__file__).resolve().parent.parent
-FRONTEND_DIR = BASE_DIR / "frontend" #localiza donde esta el frontend
+
 
 
 
@@ -76,6 +75,14 @@ def jugar_IA(solicitud: SolicitudJugada):
     return{"tablero": mecanicas.tablero, "estado": "EN_PROCESO", "columna_ia": columna}
 
 
+@app.get("/")
+def frontend():
+    return FileResponse(FRONTEND_DIR / "jugar-ia.html")
+
+
+# ruta absoluta hacia frontend
+BASE_DIR = Path(__file__).resolve().parent.parent
+FRONTEND_DIR = BASE_DIR / "frontend" #localiza donde esta el frontend
 
 #conseguimos los archivos del frontend
 app.mount(
