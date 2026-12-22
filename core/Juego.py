@@ -1,5 +1,5 @@
 import core.Minimax as Minimax
-import core.tic_tac_toe as tic_tac_toe
+from core.Conecta4 import Conecta4
 import os
 import platform
 import time
@@ -7,7 +7,7 @@ import time
 class Juego:
 
     def __init__(self):
-         self.tres_en_raya = tic_tac_toe.tic_tac_toe()
+         self.tres_en_raya = Conecta4()
          self.inteligencia_artificial = Minimax.Minimax()
 
 

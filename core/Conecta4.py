@@ -1,8 +1,4 @@
-import os
-import core.Minimax as Minimax
-
-
-class tic_tac_toe:
+class Conecta4:
 
     def __init__(self):
         self.tablero = [["-" for _ in range(7)] for _ in range(6)]
