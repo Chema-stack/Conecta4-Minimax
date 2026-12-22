@@ -2,8 +2,8 @@ from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
 from core.Minimax import Minimax
-from core.tic_tac_toe import tic_tac_toe
-from api.SolicitudJugada import SolicitudJugada
+from core.Conecta4 import Conecta4
+from api.SolicitudJugadaDTO import SolicitudJugadaDTO
 from pathlib import Path
 from fastapi.staticfiles import StaticFiles
 from fastapi.responses import FileResponse
@@ -38,8 +38,8 @@ def prueba():
 
 
 @app.post("/api/movimiento-ia")
-def jugar_IA(solicitud: SolicitudJugada):
-    mecanicas = tic_tac_toe()
+def jugar_IA(solicitud: SolicitudJugadaDTO):
+    mecanicas = Conecta4()
     mecanicas.tablero = solicitud.tablero
 #    columna_jugador = int(solicitud.columna_jugador)
 

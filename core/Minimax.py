@@ -1,10 +1,10 @@
-import core.tic_tac_toe as tic_tac_toe
+from core.Conecta4 import Conecta4
 
 class Minimax:
 
 
     def __init__(self):
-        self.tres_en_raya = tic_tac_toe.tic_tac_toe()        
+        self.tres_en_raya = Conecta4()
 
     def algoritmo(self,tablero,jugador_max,profundidad,alpha,beta): 
 
